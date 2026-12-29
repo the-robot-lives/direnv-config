@@ -1,5 +1,8 @@
 # Changelog — utilities/shell/direnv-config
 
+## 2026-12-30
+- INFRAS-074 security dependency update (hologram 0.10.1 -> 0.13.6): web/app constraint bumped to `~> 0.13.5`, lock refreshed; no application code changes required. (#49)
+
 ## 2026-10-28
 - docs: add AGENT-README.md (agent orientation)
 
