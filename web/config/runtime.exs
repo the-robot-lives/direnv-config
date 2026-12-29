@@ -9,6 +9,11 @@ secret_key_base =
   System.get_env("SECRET_KEY_BASE") ||
     (:crypto.strong_rand_bytes(48) |> Base.encode64() |> binary_part(0, 64))
 
+# Hologram 0.13 reads SECRET_KEY_BASE from the process environment at request
+# time in prod (endpoint config alone no longer suffices there) — publish the
+# resolved value so the env var always matches the configured secret.
+System.put_env("SECRET_KEY_BASE", secret_key_base)
+
 # Plug options are evaluated at compile time, so the session salt is read at
 # runtime by DirenvConfigWeb.Plugs.Session.init/1 from app env (see
 # config.exs: :plug_init_mode, :runtime). LiveView gets an independent salt
